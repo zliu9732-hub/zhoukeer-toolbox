@@ -21,12 +21,12 @@ if sys.argv[3]:
     assert hashlib.sha256(archive.read_bytes()).hexdigest() == inventory['sha256']
     shutil.copyfile(archive, output)
 else:
-    files = {'plugin.json': b'{"name":"DeckyGCM"}', 'package.json': b'{"version":"1.0.1"}',
+    files = {'plugin.json': b'{"name":"DeckyGCM"}', 'package.json': b'{"version":"1.0.6"}',
              'main.py': b'# fixture, never executed', 'dist/index.js': b'fixture', 'README.md': b'original readme',
              'LICENSE': b'license fixture', 'py_modules/_gcm_core/auth.pyc': b'fixture bytecode, never executed'}
     with zipfile.ZipFile(output, 'w') as archive:
         for name, value in files.items(): archive.writestr('DeckyGCM/' + name, value)
-    inventory = {'version': '1.0.1', 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
+    inventory = {'version': '1.0.6', 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
                  'files': {name: hashlib.sha256(value).hexdigest() for name, value in files.items()}}
 (base / 'runtime/data/deckygcm_files.json').write_text(json.dumps(inventory))
 PY
@@ -68,7 +68,6 @@ make_plugin "$LSFG_MAKO_DIRECTORY" 'MAKO - Frame Generation' "$LSFG_MAKO_VERSION
 mkdir -p "$DECKY_PLUGIN_DIR/$LSFG_MAKO_DIRECTORY/bin"
 echo license > "$DECKY_PLUGIN_DIR/$LSFG_MAKO_DIRECTORY/LICENSE.md"
 echo renderer > "$DECKY_PLUGIN_DIR/$LSFG_MAKO_DIRECTORY/bin/MAKO-Renderer-v2.2.0-linux.tar.xz"
-make_plugin "$STEAMGRIDDB_OFFICIAL_DIRECTORY" SteamGridDB "$STEAMGRIDDB_OFFICIAL_VERSION"
 make_plugin "$CSSLOADER_OFFICIAL_DIRECTORY" 主题美化 "$CSSLOADER_OFFICIAL_VERSION"
 make_plugin Friendeck-plugin Friendeck "$DECKY_FRIENDECK_PACKAGE_VERSION"
 make_plugin "$DECKY_FANTASTIC_DIRECTORY" Fantastic "$DECKY_FANTASTIC_VERSION"
@@ -106,7 +105,7 @@ toolbox_sudo() {
     "$@"
 }
 install_feature_plugins > "$TEST_ROOT/fresh" 2> "$TEST_ROOT/hidden-errors" || fail 'Full combo failed'
-grep -Fq '九款常用功能插件已全部安装完成' "$TEST_ROOT/fresh" || fail 'Combo not verified'
+grep -Fq '八款常用功能插件已全部安装完成' "$TEST_ROOT/fresh" || fail 'Combo not verified'
 grep -Fq '✓ DeckyGCM' "$TEST_ROOT/fresh" || fail 'Real companion check skipped'
 for DENY_ADMIN in 0 1; do
     echo changed > "$DECKY_PLUGIN_DIR/DeckyGCM/README.md"

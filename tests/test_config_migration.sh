@@ -96,7 +96,7 @@ test_blank_config_migration() {
     assert_value "$config_file" DECKY_FSR4_SHA256 \
         "3300b617e3d979b483d03f995c75c829d6d54beaa4ac8dfae300c2560e4fc60f"
     assert_value "$config_file" DECKY_CHEATDECK_SHA256 \
-        "32e2931f9ca8083c1605f04b4ed089b0bf210f79db236a7fd34f02c519e902d9"
+        "7100e9cf75b056b3a489d67ab6e1b21d3d7f94c33f16d8f4677e47657c839923"
     assert_value "$config_file" DECKY_TOMOON_SHA256 \
         "5500e6ed2d110b0e077b9eba3f1908eb50593483e51158b9351978d9a03191a6"
     assert_value "$config_file" DECKY_DECKRECALL_SHA256 \

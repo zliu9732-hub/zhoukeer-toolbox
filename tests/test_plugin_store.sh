@@ -154,13 +154,13 @@ grep -Fq 'DECKY_LSFG_SHA256="322f6eec21a489ef9f12938ea2ec4e43c234093876f95b7245f
     "$PROJECT_ROOT/config/settings.example.conf"
 grep -Fq 'DECKY_FSR4_SHA256="3300b617e3d979b483d03f995c75c829d6d54beaa4ac8dfae300c2560e4fc60f"' \
     "$PROJECT_ROOT/config/settings.example.conf"
-grep -Fq 'DECKY_CHEATDECK_SHA256="32e2931f9ca8083c1605f04b4ed089b0bf210f79db236a7fd34f02c519e902d9"' \
+grep -Fq 'DECKY_CHEATDECK_SHA256="7100e9cf75b056b3a489d67ab6e1b21d3d7f94c33f16d8f4677e47657c839923"' \
     "$PROJECT_ROOT/config/settings.example.conf"
 grep -Fq 'DECKY_TOMOON_SHA256="5500e6ed2d110b0e077b9eba3f1908eb50593483e51158b9351978d9a03191a6"' \
     "$PROJECT_ROOT/config/settings.example.conf"
 grep -Fq 'decky-lsfg-vk/releases/download/v0.12.8/Decky.LSFG-VK.zip' "$PROJECT_ROOT/modules/plugin_store.sh"
 grep -Fq 'Decky-Framegen/releases/download/v0.17/Decky-Framegen.zip' "$PROJECT_ROOT/modules/plugin_store.sh"
-grep -Fq 'CheatDeck/releases/download/v2.0.0/CheatDeck.zip' "$PROJECT_ROOT/modules/plugin_store.sh"
+grep -Fq 'CheatDeck/releases/download/v2.1.0/CheatDeck.zip' "$PROJECT_ROOT/modules/plugin_store.sh"
 grep -Fq 'YukiCoco/ToMoon/releases/download/v0.2.8/tomoon-v0.2.8.zip' "$PROJECT_ROOT/modules/plugin_store.sh"
 grep -Fq 'Ren-Amamiya-pixle/DeckRecall/releases/download/v0.4.2/DeckRecall.zip' "$PROJECT_ROOT/modules/plugin_store.sh"
 grep -Fq '38cbbaa94f39bbe7231f490fd3826f1347ce8c0acb53aa69c784d8511cc058fd' "$PROJECT_ROOT/modules/plugin_store.sh"
@@ -427,7 +427,6 @@ for install_call in \
     'install_lsfg_zh_from_gitee 0' \
     'install_fsr4_zh_from_gitee 0' \
     'install_configured_plugin cheatdeck 0 0' \
-    'install_configured_plugin steamgriddb 0 0' \
     'install_configured_plugin cssloader 0 0' \
     'install_configured_plugin friendeck 0 0' \
     'install_configured_plugin fantastic 0 0'; do
@@ -471,8 +470,8 @@ grep -Fq 'decky_plugin_store_version()' "$PROJECT_ROOT/modules/plugin_store.sh" 
 printf '%s\n' "$feature_install" | grep -Fq '小黄鸭（LSFG-VK）'
 printf '%s\n' "$feature_install" | grep -Fq 'reload_decky_plugins'
 printf '%s\n' "$feature_install" | grep -Fq '常用插件会出现在插头菜单中'
-printf '%s\n' "$feature_install" | grep -Fq '九款常用功能插件'
-printf '%s\n' "$feature_install" | grep -Fq 'feature_plugins="lsfg fsr4 cheatdeck steamgriddb cssloader friendeck fantastic lsfg-mako"'
+printf '%s\n' "$feature_install" | grep -Fq '八款常用功能插件'
+printf '%s\n' "$feature_install" | grep -Fq 'feature_plugins="lsfg fsr4 cheatdeck cssloader friendeck fantastic lsfg-mako"'
 grep -Fq 'SWITCH_TO_WINDOWS_SOURCE_DIR="$PROJECT_ROOT/decky-plugins/switch-to-windows"' \
     "$PROJECT_ROOT/modules/plugin_store.sh"
 grep -Fq 'Switch to Windows v$SWITCH_TO_WINDOWS_VERSION 安装成功；本人制作：RenAmamiya。' \
@@ -844,7 +843,7 @@ if printf '%s\n' "$configured_plugin_function" | grep -Fq 'remove_legacy_lsfg_di
 fi
 
 grep -Fq '正在安装 FSR4' "$PROJECT_ROOT/modules/plugin_store.sh"
-grep -Fq '将依次直接安装：所选小黄鸭、FSR4、CheatDeck 与 DeckyGCM、游戏封面更换、主题美化、文件传输助手、Fantastic 风扇控制，最后处理 MAKO 小黄鸭。' \
+grep -Fq '将依次直接安装：所选小黄鸭、FSR4、CheatDeck 与 DeckyGCM、主题美化、文件传输助手、Fantastic 风扇控制，最后处理 MAKO 小黄鸭。' \
     "$PROJECT_ROOT/modules/plugin_store.sh" || {
     echo "FAIL: SteamOS 常用插件说明与当前组合不一致" >&2
     exit 1
@@ -991,7 +990,7 @@ fi
 # 小黄鸭官方 v0.12.8 使用 Decky LSFG-VK，旧汉化包使用“小黄鸭”；
 # 状态检查必须同时兼容官方名和旧中文名。
 PLUGIN_ROOT="$TMP_ROOT/plugins"
-for plugin_dir in "Decky LSFG-VK" Decky-Framegen CheatDeck decky-steamgriddb SDH-CssLoader Friendeck-plugin; do
+for plugin_dir in "Decky LSFG-VK" Decky-Framegen CheatDeck SDH-CssLoader Friendeck-plugin; do
     mkdir -p "$PLUGIN_ROOT/$plugin_dir/dist"
     printf 'bundle\n' > "$PLUGIN_ROOT/$plugin_dir/dist/index.js"
 done
@@ -1000,13 +999,10 @@ printf '{"version":"0.12.8"}\n' > "$PLUGIN_ROOT/Decky LSFG-VK/package.json"
 printf '{ "name": "Decky-Framegen" }\n' > "$PLUGIN_ROOT/Decky-Framegen/plugin.json"
 printf '{"version":"0.17"}\n' > "$PLUGIN_ROOT/Decky-Framegen/package.json"
 printf '{"name": "CheatDeck"}\n' > "$PLUGIN_ROOT/CheatDeck/plugin.json"
-printf '{"version":"2.0.0"}\n' > "$PLUGIN_ROOT/CheatDeck/package.json"
-printf '{"name": "SteamGridDB"}\n' > "$PLUGIN_ROOT/decky-steamgriddb/plugin.json"
+printf '{"version":"2.1.0"}\n' > "$PLUGIN_ROOT/CheatDeck/package.json"
 (
     # shellcheck disable=SC1090
     source "$PROJECT_ROOT/modules/plugin_store.sh"
-    printf '{"version":"%s"}\n' "$STEAMGRIDDB_OFFICIAL_VERSION" > \
-        "$PLUGIN_ROOT/decky-steamgriddb/package.json"
     # SteamOS 状态检查包含 MAKO 与 Fantastic；所有文件均为本地临时桩。
     mkdir -p "$PLUGIN_ROOT/$LSFG_MAKO_DIRECTORY/dist" \
         "$PLUGIN_ROOT/$LSFG_MAKO_DIRECTORY/bin" "$PLUGIN_ROOT/$DECKY_FANTASTIC_DIRECTORY"
@@ -1043,8 +1039,7 @@ status_output="$(print_test_feature_plugin_status)"
 printf '%s\n' "$status_output" | grep -Fq '✓ 小黄鸭（LSFG-VK）：已写入 Decky'
 printf '%s\n' "$status_output" | grep -Fq '✓ MAKO 小黄鸭：官方中文原包'
 printf '%s\n' "$status_output" | grep -Fq '✓ FSR4（Decky-Framegen）：已写入 Decky，官方版本 0.17'
-printf '%s\n' "$status_output" | grep -Fq '✓ CheatDeck：已写入 Decky，官方版本 2.0.0'
-printf '%s\n' "$status_output" | grep -Fq '✓ 游戏封面更换（SteamGridDB）'
+printf '%s\n' "$status_output" | grep -Fq '✓ CheatDeck：已写入 Decky，官方版本 2.1.0'
 printf '%s\n' "$status_output" | grep -Fq '✓ 主题美化（CSS Loader）'
 printf '%s\n' "$status_output" | grep -Fq '✓ 文件传输助手（Friendeck）'
 printf '%s\n' "$status_output" | grep -Fq '✓ Fantastic 风扇控制：'
@@ -1073,11 +1068,11 @@ printf '%s\n' "$stale_fsr4_status_output" | \
 
 printf '{"version":"1.2.1"}\n' > "$PLUGIN_ROOT/CheatDeck/package.json"
 if stale_cheatdeck_status_output="$(print_test_feature_plugin_status)"; then
-    echo "FAIL: 旧版 CheatDeck 不应被识别为官方 2.0.0" >&2
+    echo "FAIL: 旧版 CheatDeck 不应被识别为官方 2.1.0" >&2
     exit 1
 fi
 printf '%s\n' "$stale_cheatdeck_status_output" | \
-    grep -Fq '检测到版本 1.2.1，请更新到 2.0.0'
+    grep -Fq '检测到版本 1.2.1，请更新到 2.1.0'
 
 # 整组安装必须把同名旧版送入更新流程，不能只凭名称和目录跳过。
 printf '{"version":"0.12.1"}\n' > "$PLUGIN_ROOT/Decky LSFG-VK/package.json"
@@ -1108,7 +1103,6 @@ update_output="$(
                     echo "TEST_UPDATE: CheatDeck"
                     ;;
                 lsfg-mako) echo "TEST_UPDATE: MAKO" ;;
-                steamgriddb) echo "TEST_UPDATE: SteamGridDB" ;;
                 cssloader) echo "TEST_UPDATE: CSS Loader" ;;
                 friendeck) echo "TEST_UPDATE: Friendeck" ;;
                 fantastic)
@@ -1133,7 +1127,6 @@ printf '%s\n' "$update_output" | grep -Fq 'TEST_UPDATE: LSFG'
 printf '%s\n' "$update_output" | grep -Fq 'TEST_UPDATE: FSR4'
 printf '%s\n' "$update_output" | grep -Fq 'TEST_UPDATE: CheatDeck'
 printf '%s\n' "$update_output" | grep -Fq 'TEST_UPDATE: MAKO'
-printf '%s\n' "$update_output" | grep -Fq 'TEST_UPDATE: SteamGridDB'
 printf '%s\n' "$update_output" | grep -Fq 'TEST_UPDATE: CSS Loader'
 printf '%s\n' "$update_output" | grep -Fq 'TEST_UPDATE: Friendeck'
 printf '%s\n' "$update_output" | grep -Fq '官方版本 0.12.8'

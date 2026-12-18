@@ -13,7 +13,7 @@ spec = importlib.util.spec_from_file_location('checker', ROOT / 'scripts/deckygc
 checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 inventory = json.loads((ROOT / 'data/deckygcm_files.json').read_text())
-assert len(inventory['files']) == 354
+assert len(inventory['files']) == 404
 assert 'py_modules/_gcm_core/auth.pyc' in inventory['files']
 assert 'py_modules/_vendor/rapidfuzz/fuzz_cpp.cpython-314-x86_64-linux-gnu.so' in inventory['files']
 assert 'gcm/LICENSE.txt' in inventory['files'] and 'LICENSE' in inventory['files']
@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory(prefix='deckygcm-files-') as temporary:
         archive = Path(sys.argv[1])
         assert hashlib.sha256(archive.read_bytes()).hexdigest() == inventory['sha256']
         with zipfile.ZipFile(archive) as z:
-            assert set(z.namelist()) == {'DeckyGCM/' + name for name in inventory['files']}
+            assert {name for name in z.namelist() if not name.endswith('/')} == {'DeckyGCM/' + name for name in inventory['files']}
             for name, digest in inventory['files'].items():
                 assert hashlib.sha256(z.read('DeckyGCM/' + name)).hexdigest() == digest
             z.extractall(base / 'actual')

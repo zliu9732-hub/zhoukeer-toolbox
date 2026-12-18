@@ -31,8 +31,8 @@ case "$PLUGIN_ID" in
         ;;
     cheatdeck)
         PLUGIN_NAME="CheatDeck"
-        PLUGIN_URL="https://github.com/SheffeyG/CheatDeck/releases/download/v2.0.0/CheatDeck.zip"
-        PLUGIN_SHA256="32e2931f9ca8083c1605f04b4ed089b0bf210f79db236a7fd34f02c519e902d9"
+        PLUGIN_URL="https://github.com/SheffeyG/CheatDeck/releases/download/v2.1.0/CheatDeck.zip"
+        PLUGIN_SHA256="7100e9cf75b056b3a489d67ab6e1b21d3d7f94c33f16d8f4677e47657c839923"
         PLUGIN_MIRROR_ID="cheatdeck"
         PLUGIN_DIRECTORY="CheatDeck"
         PLUGIN_AUTHOR="SheffeyG"

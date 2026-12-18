@@ -10,7 +10,7 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 [ "$(gitee_mirror_id_for_url "$DECKYGCM_URL")" = deckygcm ] || fail 'GCM download bypasses mirror mapping'
 [ "$(gitee_mirror_manifest_repo deckygcm)" = zhoukeer-toolbox-mirror-4 ] || fail 'Wrong GCM manifest repository'
 download_policy_url_allowed "$DECKYGCM_URL" || fail 'Domestic GCM fallback refused'
-download_policy_url_allowed 'https://gitee.com/zliu9732-hub/zhoukeer-toolbox-mirror-4/raw/main/deckygcm/v1.0.1/part.0001' || fail 'GCM chunk refused'
+download_policy_url_allowed 'https://gitee.com/zliu9732-hub/zhoukeer-toolbox-mirror-4/raw/main/deckygcm/v1.0.6/part.0001' || fail 'GCM chunk refused'
 MODE=steamos FAIL_PACKAGE='' LOADER_VERSION=v3.3.1 LOADER_READY=1
 mkdir -p "$DECKY_PLUGIN_DIR"
 detect_platform() { IS_STEAMOS=0; IS_BAZZITE=0; IS_CHIMERAOS=0; IS_DESKTOP_LINUX=0; if [ "$MODE" = steamos ]; then IS_STEAMOS=1; else IS_DESKTOP_LINUX=1; fi; }
@@ -18,7 +18,7 @@ require_existing_chimera_plugin_environment() { return 0; }
 ensure_plugin_store_ready() { echo check >> "$TEST_ROOT/loader-checks"; [ "$LOADER_READY" = 1 ]; }
 decky_plugin_store_is_installed() { return 0; }
 decky_plugin_store_version() { printf '%s\n' "$LOADER_VERSION"; }
-resolve_plugin_latest() { [ "$1" = cheatdeck ] || fail 'Wrong release lookup'; }
+resolve_plugin_latest() { [[ "$1" = cheatdeck || "$1" = deckygcm ]] || fail 'Wrong release lookup'; }
 feature_plugin_is_current() { [ -f "$TEST_ROOT/cheatdeck" ]; }
 deckygcm_is_current() { [ -f "$TEST_ROOT/gcm" ]; }
 refresh_feature_usage_guides() { :; }
@@ -32,7 +32,7 @@ download_gitee_mirror_file() { fail 'Unexpected network'; }
 (
     download_gitee_mirror_file() { [ "$1:$3" = "deckygcm:$DECKYGCM_SHA256" ] || fail 'GCM mirror metadata changed'; return 1; }
     download_github_file() {
-        case "$1" in https://gitee.com/*/DeckyGCM.v1.0.1.zip) ;; *) fail 'GCM fell back outside Gitee' ;; esac
+        case "$1" in https://github.com/*/DeckyGCM.v1.0.6.zip) ;; *) fail 'GCM official fallback incorrect' ;; esac
         [ "$1:$3" = "$DECKYGCM_URL:$DECKYGCM_SHA256" ] || fail 'GCM direct ZIP lost the pinned digest'
         printf 'direct ZIP fixture\n' > "$2"
     }
@@ -119,5 +119,5 @@ install_feature_plugins_selected auto > "$TEST_ROOT/bundle" || fail 'Bundle with
 install_feature_plugins_selected auto > "$TEST_ROOT/repeat" || fail 'Complete bundle failed'
 [ ! -s "$TEST_ROOT/packages" ] || fail 'Complete bundle downloaded again'
 grep -Fxq lsfg-mako "$TEST_ROOT/release-checks" || fail 'Complete bundle skipped release detection'
-grep -Fq '九款常用功能插件已全部安装'  "$TEST_ROOT/repeat" || fail 'Incorrect bundle count'
+grep -Fq '八款常用功能插件已全部安装'  "$TEST_ROOT/repeat" || fail 'Incorrect bundle count'
 echo 'PASS: SteamOS/desktop paired installs, missing companion repair, idempotence, first/second failures, retry, reload aggregation and complete-bundle shortcuts'

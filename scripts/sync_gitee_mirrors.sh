@@ -674,14 +674,8 @@ sync_plugin fsr4-zh-signed "zliu9732-hub/decky-framegen-zh" \
     "https://github.com/zliu9732-hub/decky-framegen-zh/releases/download/v0.17/Decky-Framegen-zh-signed-v0.17-r3.zip" \
     "409aa32b843500a6828b73feeed5cc7307d9c7c60a470e288f2c8cf777d03adb" "$MIRROR3"
 sync_plugin cheatdeck "SheffeyG/CheatDeck" '^CheatDeck[.]zip$' "CheatDeck"
-sync_plugin deckygcm "Qiming-Liu/Decky-Game-Cheats-Manager" '^$' "DeckyGCM" \
-    "v1.0.1" "DeckyGCM.v1.0.1.zip" \
-    "https://gitee.com/zliu9732-hub/zhoukeer-toolbox-mirror-4/raw/main/deckygcm/download/v1.0.1/DeckyGCM.v1.0.1.zip" \
-    "fc989a509847000f195dd64d62d7d41a0cdca4fefb2ee9cceb77bdd14573b013" "$MIRROR4"
-sync_plugin steamgriddb "SteamGridDB/decky-steamgriddb" '^$' "SteamGridDB" \
-    "v1.8.1" "steamgriddb-v1.8.1.zip" \
-    "https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/e84f5b1f111af8862b06218479491fbf61036e1bfd9f16f93f9901e9b9ebc5e0.zip" \
-    "e84f5b1f111af8862b06218479491fbf61036e1bfd9f16f93f9901e9b9ebc5e0"
+sync_plugin deckygcm "Qiming-Liu/Decky-Game-Cheats-Manager" '^DeckyGCM[.]v[0-9.]+[.]zip$' "DeckyGCM" \
+    "" "" "" "" "$MIRROR4"
 sync_plugin cssloader "DeckThemes/SDH-CssLoader" '^$' "CSS Loader" \
     "v2.1.2" "cssloader-v2.1.2.zip" \
     "https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/1a1e8f4dded8494febe56df16429ef5bba1e5b8feb3fd989d5808fbef0d71350.zip" \

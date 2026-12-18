@@ -442,7 +442,7 @@ mirror_mako_latest() {
 
 mirror_entries() {
     cat <<'EOF'
-deckygcm|DeckyGCM|v1.0.1|DeckyGCM.v1.0.1.zip|https://gitee.com/zliu9732-hub/zhoukeer-toolbox-mirror-4/raw/main/deckygcm/download/v1.0.1/DeckyGCM.v1.0.1.zip|fc989a509847000f195dd64d62d7d41a0cdca4fefb2ee9cceb77bdd14573b013
+deckygcm|DeckyGCM|v1.0.6|DeckyGCM.v1.0.6.zip|https://github.com/Qiming-Liu/Decky-Game-Cheats-Manager/releases/download/v1.0.6/DeckyGCM.v1.0.6.zip|985b3cd23a4955a4e3a62ed93fea246b1d5f10a7f16f3d3e7d8d0aca8e18c340
 ayaneo3-companion|AYANEO3 Companion|1.2.0|Ayaneo3Companion-1.2.0.zip|https://github.com/Rayekkk/Ayaneo3Companion/releases/download/1.2.0/Ayaneo3Companion-1.2.0.zip|b1c9a5529b3f5a4dee88ca275d285bb6347092a5f7e90db07b87b24725b4f651|
 screen-colors|Screen Colors|1.0.0|decky-screen-colors.zip|https://github.com/PacificSilent/decky-screen-colors/releases/download/v1.0.0/decky-screen-colors.zip|4535b6f378cbb6cca4274067a36604b0fd5a2e94c14913855b177bdae009abb5|
 epic-linux|Epic Linux 版|0.96.0-g2fade97|EpicGamesLauncher-x86_64.AppImage|https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.96.0%2Bg2fade97/Linux/EpicGamesLauncher-x86_64.AppImage|6c5cc46eef8c80b01759cc76154b69a20645b01b79526442a8550090db5d251e|
@@ -463,8 +463,7 @@ lsfg-zh-signed|Decky LSFG-VK 署名中文插件|v0.12.8|Decky.LSFG-VK-zh-signed-
 lsfg-mako|MAKO 官方中文原包|plugin-v5.0.0|MAKO-Decky-v5.0.0.zip|https://github.com/eugeniosegala/MAKO/releases/download/plugin-v5.0.0/MAKO-Decky-v5.0.0.zip|26188b2c1f7152292acf13c155987a29a4e32f27609b00584fa80064ff78f9ae|
 fsr4|Decky-Framegen|v0.17|Decky-Framegen.zip|https://github.com/xXJSONDeruloXx/Decky-Framegen/releases/download/v0.17/Decky-Framegen.zip|3300b617e3d979b483d03f995c75c829d6d54beaa4ac8dfae300c2560e4fc60f|
 fsr4-zh-signed|Decky-Framegen 署名中文插件|v0.17|Decky-Framegen-zh-signed-v0.17-r3.zip|https://github.com/zliu9732-hub/decky-framegen-zh/releases/download/v0.17/Decky-Framegen-zh-signed-v0.17-r3.zip|409aa32b843500a6828b73feeed5cc7307d9c7c60a470e288f2c8cf777d03adb|
-cheatdeck|CheatDeck|v2.0.0|CheatDeck.zip|https://github.com/SheffeyG/CheatDeck/releases/download/v2.0.0/CheatDeck.zip|32e2931f9ca8083c1605f04b4ed089b0bf210f79db236a7fd34f02c519e902d9|
-steamgriddb|SteamGridDB|v1.8.1|steamgriddb-v1.8.1.zip|https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/e84f5b1f111af8862b06218479491fbf61036e1bfd9f16f93f9901e9b9ebc5e0.zip|e84f5b1f111af8862b06218479491fbf61036e1bfd9f16f93f9901e9b9ebc5e0|
+cheatdeck|CheatDeck|v2.1.0|CheatDeck.zip|https://github.com/SheffeyG/CheatDeck/releases/download/v2.1.0/CheatDeck.zip|7100e9cf75b056b3a489d67ab6e1b21d3d7f94c33f16d8f4677e47657c839923|
 cssloader|CSS Loader|v2.1.2|cssloader-v2.1.2.zip|https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/1a1e8f4dded8494febe56df16429ef5bba1e5b8feb3fd989d5808fbef0d71350.zip|1a1e8f4dded8494febe56df16429ef5bba1e5b8feb3fd989d5808fbef0d71350|
 friendeck|Friendeck|0.7.7|Friendeck.v.0.7.7.zip|https://github.com/panyiwei-home/Friendeck/releases/download/0.7.7/Friendeck.v.0.7.7.zip|65465ff115e105912adf72b5461e17b697ac07100ce7061de2e962851e41c653|
 tomoon|ToMoon|v0.2.8|tomoon-v0.2.8.zip|https://github.com/YukiCoco/ToMoon/releases/download/v0.2.8/tomoon-v0.2.8.zip|5500e6ed2d110b0e077b9eba3f1908eb50593483e51158b9351978d9a03191a6|

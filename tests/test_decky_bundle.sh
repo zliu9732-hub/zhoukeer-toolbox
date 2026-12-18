@@ -18,7 +18,7 @@ assert_contains() {
     local expected="$2"
     local label="$3"
 
-    printf '%s\n' "$text" | grep -Fq -- "$expected" || fail "$label"
+    grep -Fq -- "$expected" <<< "$text" || fail "$label"
 }
 
 # shellcheck disable=SC1090
@@ -33,7 +33,6 @@ for plugin in \
     "vibrantDeck" \
     "Animation Changer" \
     "Audio Loader" \
-    "SteamGridDB" \
     "PowerTools" \
     "Storage Cleaner" \
     "AutoFlatpaks" \
@@ -73,8 +72,8 @@ assert_contains "$javascript" "m+\":missing:\"+missing.length" "未返回安装�
 assert_contains "$javascript" "attempt<30" "未在提交后轮询已安装插件"
 assert_contains "$javascript" "fv.get(pg.name)!==String(pg.version)" "未核对插件最终版本"
 
-single_javascript="$(build_decky_bundle_javascript "" '["SteamGridDB"]')"
-assert_contains "$single_javascript" 'const on=["SteamGridDB"]' "单插件安装未限制为选中的官方插件"
+single_javascript="$(build_decky_bundle_javascript "" '["Audio Loader"]')"
+assert_contains "$single_javascript" 'const on=["Audio Loader"]' "单插件安装未限制为选中的官方插件"
 grep -Fq 'install_single_official_plugin()' "$MODULE" || fail "缺少单插件安装入口"
 grep -Fq 'install_single_official_plugin "$2"' "$MODULE" || fail "单插件安装命令未注册"
 

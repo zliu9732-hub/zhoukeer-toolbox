@@ -33,7 +33,6 @@ DECKY_PLUGIN_DIR="$PLUGIN_ROOT" PROJECT_ROOT="$PROJECT_ROOT" bash -c '
     # 旧版把 plugin.json 名称改成中文，导致 Decky 前端身份不匹配；新逻辑检测到
     # 旧问题安装时必须重新安装官方包，原子替换整个目录，并保持官方后端/版本/前端不变。
     for entry in \
-        "decky-steamgriddb|SteamGridDB|1.7.1|游戏封面更换" \
         "Friendeck-plugin|Friendeck|0.7.5|文件传输助手"; do
         directory="${entry%%|*}"
         rest="${entry#*|}"
@@ -64,7 +63,6 @@ DECKY_PLUGIN_DIR="$PLUGIN_ROOT" PROJECT_ROOT="$PROJECT_ROOT" bash -c '
 
     # 官方名称且版本正确时直接跳过，不重复下载。
     for entry in \
-        "decky-steamgriddb|SteamGridDB|1.7.1" \
         "Friendeck-plugin|Friendeck|0.7.5"; do
         directory="${entry%%|*}"
         rest="${entry#*|}"

@@ -59,14 +59,14 @@ trap 'disable_mouse_tracking' EXIT INT TERM
 NEXT_CATEGORY="home"
 
 DECKY_OFFICIAL_PLUGIN_NAMES=(
-    "CSS Loader" "vibrantDeck" "Animation Changer" "Audio Loader" "SteamGridDB"
+    "CSS Loader" "vibrantDeck" "Animation Changer" "Audio Loader"
     "PowerTools" "Storage Cleaner" "AutoFlatpaks" "Bluetooth"
     "Deck Settings" "HLTB for Deck" "PlayCount" "TabMaster"
     "Wine Cellar" "Pause Games" "Controller Tools" "Volume Mixer" "Battery Tracker"
     "PlayTime" "Free Loader" "DeckMTP" "MangoPeel"
 )
 DECKY_OFFICIAL_PLUGIN_DESCRIPTIONS=(
-    "自定义界面样式" "调整界面配色" "更换开机动画" "更换系统音效" "自动补游戏封面"
+    "自定义界面样式" "调整界面配色" "更换开机动画" "更换系统音效"
     "性能与功耗控制" "清理游戏缓存" "自动更新应用" "管理蓝牙设备"
     "更多 Deck 设置" "显示通关时长" "记录游玩次数" "整理游戏库标签"
     "管理 Wine 与 Proton" "后台自动暂停游戏" "手柄辅助工具" "分应用调节音量" "查看电池状态"
@@ -503,7 +503,7 @@ bazzite_feature_plugins_menu() {
         choice="$(read_touch_menu right:4-5:all right:7-8:lsfg right:10-11:fsr4 right:13-14:cheatdeck right:16-17:more right:19-20:feature-singles right:22-23:back)"
         if apply_navigation "$choice"; then return 1; fi
         case "$choice" in
-            all) confirm_and_run "安装常用功能插件" "将安装七款常用功能插件；需要时会请求管理员权限" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" features ;;
+            all) confirm_and_run "安装常用功能插件" "将安装六款常用功能插件；需要时会请求管理员权限" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" features ;;
             lsfg) bazzite_lsfg_versions_menu || return 1 ;;
             fsr4) confirm_and_run "安装 FSR4" "安装完整中文包并检查完整性；汉化：RenAmamiya" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" fsr4-zh-gitee ;;
             cheatdeck) confirm_and_run "安装 CheatDeck 与 DeckyGCM" "一起安装两款修改器插件；感谢b站ProSS及时行乐" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" cheatdeck ;;
@@ -519,7 +519,6 @@ bazzite_common_feature_singles_menu() {
     while true; do
         draw_category_frame games "其余常用插件（$page/2）" "单独安装需要的功能，安装后在游戏模式打开" 0
         if [ "$page" -eq 1 ]; then
-            ui_touch_button 5 '\033[1;97;48;5;24m' "游戏封面更换" "更换 Steam 游戏封面"
             ui_touch_button 7 '\033[1;97;48;5;24m' "主题美化" "更换游戏模式的界面样式"
             ui_touch_button 9 '\033[1;97;48;5;24m' "文件传输助手" "在掌机和其他设备之间传文件"
             ui_touch_button 13 '\033[1;97;48;5;24m' "主页主题（ThemeHub）" "PS5、Switch、Xbox 等主页风格"
@@ -539,13 +538,12 @@ bazzite_common_feature_singles_menu() {
         ui_touch_button 23 '\033[1;97;48;5;238m' "返回首页"
         ui_prompt
         if [ "$page" -eq 1 ]; then
-            choice="$(read_touch_menu right:5-6:steamgriddb right:7-8:cssloader right:9-10:friendeck right:13-14:deckhomethemes right:15-16:screen-colors right:17-18:steamdb-info right:19-20:next right:21-22:back right:23-24:home)"
+            choice="$(read_touch_menu right:7-8:cssloader right:9-10:friendeck right:13-14:deckhomethemes right:15-16:screen-colors right:17-18:steamdb-info right:19-20:next right:21-22:back right:23-24:home)"
         else
             choice="$(read_touch_menu right:5-6:gfg-extreme right:7-8:fantastic right:9-10:decky-translator right:11-12:rog-white-install right:13-14:handheld-pink-install right:15-16:pink-white-gradient-install right:19-20:previous right:21-22:back right:23-24:home)"
         fi
         if apply_navigation "$choice"; then return 1; fi
         case "$choice" in
-            steamgriddb) confirm_and_run "安装游戏封面更换" "更换 Steam 游戏封面" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" steamgriddb ;;
             cssloader) confirm_and_run "安装主题美化" "安装 CSS Loader 中文版" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" cssloader ;;
             friendeck) confirm_and_run "安装文件传输助手" "安装后可在插件中传输文件" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" friendeck ;;
             deckhomethemes) confirm_and_run "安装主页主题（ThemeHub）" "完整中文版；主题资源在插件内下载；汉化：RenAmamiya" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" deckhomethemes ;;

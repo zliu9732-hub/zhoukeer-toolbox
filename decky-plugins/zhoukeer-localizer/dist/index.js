@@ -123,15 +123,6 @@ const TRANSLATIONS = [
         }
     },
     {
-        plugin: "SteamGridDB",
-        chineseName: "SteamGridDB（游戏封面）",
-        strings: {
-            "Change Artwork": "更换封面",
-            "Search": "搜索",
-            "Settings": "设置"
-        }
-    },
-    {
         plugin: "PowerTools",
         chineseName: "PowerTools（性能调校）",
         strings: {

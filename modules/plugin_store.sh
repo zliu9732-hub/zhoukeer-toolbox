@@ -50,9 +50,9 @@ DECKY_USER_UNIT_PATH="$HOME/.config/systemd/user/plugin_loader.service"
 DECKY_SERVICE_NAME="plugin_loader.service"
 DECKY_TMP_DIR=""
 PLUGIN_INSTALL_CHANGED=0
-DECKYGCM_VERSION="1.0.1"
-DECKYGCM_URL="https://gitee.com/zliu9732-hub/zhoukeer-toolbox-mirror-4/raw/main/deckygcm/download/v1.0.1/DeckyGCM.v1.0.1.zip"
-DECKYGCM_SHA256="fc989a509847000f195dd64d62d7d41a0cdca4fefb2ee9cceb77bdd14573b013"
+DECKYGCM_VERSION="1.0.6"
+DECKYGCM_URL="https://github.com/Qiming-Liu/Decky-Game-Cheats-Manager/releases/download/v1.0.6/DeckyGCM.v1.0.6.zip"
+DECKYGCM_SHA256="985b3cd23a4955a4e3a62ed93fea246b1d5f10a7f16f3d3e7d8d0aca8e18c340"
 LSFG_OFFICIAL_DIRECTORY="Decky LSFG-VK"
 LSFG_OFFICIAL_VERSION="0.12.8"
 LSFG_V2_DIRECTORY="$LSFG_OFFICIAL_DIRECTORY"
@@ -90,8 +90,6 @@ SIMPLEDECKYTDP_OFFICIAL_URL="https://github.com/aarron-lee/SimpleDeckyTDP/releas
 SIMPLEDECKYTDP_OFFICIAL_SHA256="dae7cf43ec8936c07a94a08ac418be8d9e129744a54f3aa63d2b31222bc0ad38"
 SIMPLEDECKYTDP_ZH_SOURCE_DIR="$PROJECT_ROOT/third_party/decky-simpledeckytdp-zh-v1.0.7"
 SIMPLEDECKYTDP_ZH_INDEX_SHA256="22b8e59c71e3e3f3f94b2eff4864bb39f362a8b095916b4614d1ce636fe9cb16"
-STEAMGRIDDB_OFFICIAL_DIRECTORY="decky-steamgriddb"
-STEAMGRIDDB_OFFICIAL_VERSION="1.8.1"
 CSSLOADER_OFFICIAL_DIRECTORY="SDH-CssLoader"
 CSSLOADER_OFFICIAL_VERSION="2.1.2"
 CSSLOADER_ZH_SOURCE_DIR="$PROJECT_ROOT/third_party/cssloader-zh-v2.1.2"
@@ -104,11 +102,9 @@ DECKY_LSFG_MAKO_URL="https://github.com/eugeniosegala/MAKO/releases/download/plu
 DECKY_LSFG_MAKO_SHA256="26188b2c1f7152292acf13c155987a29a4e32f27609b00584fa80064ff78f9ae"
 DECKY_FSR4_URL="https://github.com/xXJSONDeruloXx/Decky-Framegen/releases/download/v0.17/Decky-Framegen.zip"
 DECKY_FSR4_SHA256="3300b617e3d979b483d03f995c75c829d6d54beaa4ac8dfae300c2560e4fc60f"
-DECKY_CHEATDECK_URL="https://github.com/SheffeyG/CheatDeck/releases/download/v2.0.0/CheatDeck.zip"
-DECKY_CHEATDECK_SHA256="32e2931f9ca8083c1605f04b4ed089b0bf210f79db236a7fd34f02c519e902d9"
-DECKY_CHEATDECK_VERSION="2.0.0"
-DECKY_STEAMGRIDDB_URL="https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/e84f5b1f111af8862b06218479491fbf61036e1bfd9f16f93f9901e9b9ebc5e0.zip"
-DECKY_STEAMGRIDDB_SHA256="e84f5b1f111af8862b06218479491fbf61036e1bfd9f16f93f9901e9b9ebc5e0"
+DECKY_CHEATDECK_URL="https://github.com/SheffeyG/CheatDeck/releases/download/v2.1.0/CheatDeck.zip"
+DECKY_CHEATDECK_SHA256="7100e9cf75b056b3a489d67ab6e1b21d3d7f94c33f16d8f4677e47657c839923"
+DECKY_CHEATDECK_VERSION="2.1.0"
 DECKY_CSSLOADER_URL="https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/1a1e8f4dded8494febe56df16429ef5bba1e5b8feb3fd989d5808fbef0d71350.zip"
 DECKY_CSSLOADER_SHA256="1a1e8f4dded8494febe56df16429ef5bba1e5b8feb3fd989d5808fbef0d71350"
 DECKY_FRIENDECK_URL="https://github.com/panyiwei-home/Friendeck/releases/download/0.7.7/Friendeck.v.0.7.7.zip"
@@ -303,6 +299,52 @@ select_mako_release() {
     echo "MAKO 小黄鸭版本：v$version"
 }
 
+resolve_trainer_plugin_latest() {
+    local id="$1" repo pattern label current
+    case "$id" in
+        cheatdeck)
+            [ -z "${ZHOUKEER_DECKY_CHEATDECK_URL:-}" ] || return 0
+            repo=SheffeyG/CheatDeck; pattern='^CheatDeck[.]zip$'; label=CheatDeck
+            current="$DECKY_CHEATDECK_VERSION" ;;
+        deckygcm)
+            repo=Qiming-Liu/Decky-Game-Cheats-Manager; pattern='^DeckyGCM[.]v[0-9.]+[.]zip$'; label=DeckyGCM
+            current="$DECKYGCM_VERSION" ;;
+    esac
+    echo "正在检查 $label 最新版本..."
+    if GITEE_MIRROR_CONNECT_TIMEOUT=5 GITEE_MIRROR_MAX_TIME=8 GITEE_MIRROR_RETRIES=1 \
+        resolve_latest_gitee_mirror "$id" "$pattern" "$label" >/dev/null &&
+        select_trainer_release "$id" "$repo" "$current" "$_GITEE_MIRROR_LATEST_VERSION" \
+            "$_GITEE_MIRROR_LATEST_FILE" "$_GITEE_MIRROR_LATEST_URL" "$_GITEE_MIRROR_LATEST_SHA256"; then
+        return 0
+    fi
+    if GITHUB_API_CONNECT_TIMEOUT=5 GITHUB_API_MAX_TIME=8 \
+        resolve_latest_github_release "$repo" "$pattern" "$label" >/dev/null &&
+        select_trainer_release "$id" "$repo" "$current" "$_LATEST_RELEASE_TAG" \
+            "$_LATEST_RELEASE_ASSET" "$_LATEST_RELEASE_URL" "$_LATEST_RELEASE_SHA256"; then
+        return 0
+    fi
+    echo "暂时无法确认 $label 最新版，将使用已核验版本。"
+}
+
+select_trainer_release() {
+    local id="$1" repo="$2" current="$3" tag="$4" asset="$5" url="$6" sha="$7" version
+    version="$(plugin_stable_version "$tag")" || return 1
+    [ "$tag" = "v$version" ] && [[ "$sha" =~ ^[0-9a-f]{64}$ ]] &&
+        [ "$url" = "https://github.com/$repo/releases/download/$tag/$asset" ] || return 1
+    plugin_version_is_newer "$current" "$version" && return 1
+    case "$id" in
+        cheatdeck)
+            [ "$asset" = CheatDeck.zip ] || return 1
+            [ "$version" != "$current" ] || [ "$sha" = "$DECKY_CHEATDECK_SHA256" ] || return 1
+            DECKY_CHEATDECK_VERSION="$version"; DECKY_CHEATDECK_URL="$url"; DECKY_CHEATDECK_SHA256="$sha" ;;
+        deckygcm)
+            [ "$asset" = "DeckyGCM.v$version.zip" ] || return 1
+            [ "$version" != "$current" ] || [ "$sha" = "$DECKYGCM_SHA256" ] || return 1
+            DECKYGCM_VERSION="$version"; DECKYGCM_URL="$url"; DECKYGCM_SHA256="$sha" ;;
+    esac
+    echo "$id 版本：v$version"
+}
+
 resolve_plugin_latest() {
     local action="$1"
     local latest_version
@@ -343,24 +385,8 @@ resolve_plugin_latest() {
                 DECKY_FSR4_SHA256="$_LATEST_RELEASE_SHA256"
             fi
             ;;
-        cheatdeck)
-            [ -z "${ZHOUKEER_DECKY_CHEATDECK_URL:-}" ] || return 0
-            if resolve_latest_github_release "SheffeyG/CheatDeck" \
-                '^CheatDeck[.]zip$' "CheatDeck"; then
-                latest_version="$(plugin_stable_version "$_LATEST_RELEASE_TAG")" || return 0
-                if ! plugin_version_is_newer "$DECKY_CHEATDECK_VERSION" "$latest_version"; then
-                    DECKY_CHEATDECK_URL="$_LATEST_RELEASE_URL"
-                    DECKY_CHEATDECK_SHA256="$_LATEST_RELEASE_SHA256"
-                    DECKY_CHEATDECK_VERSION="$latest_version"
-                fi
-            fi
-            ;;
-        steamgriddb)
-            ensure_official_plugin_current \
-                "游戏封面更换（SteamGridDB）" \
-                "$STEAMGRIDDB_OFFICIAL_DIRECTORY" "$STEAMGRIDDB_OFFICIAL_VERSION" \
-                "游戏封面更换" "SteamGridDB" \
-                "$DECKY_STEAMGRIDDB_URL" "$DECKY_STEAMGRIDDB_SHA256"
+        cheatdeck|deckygcm)
+            resolve_trainer_plugin_latest "$action"
             ;;
         cssloader)
             ensure_cssloader_chinese_current
@@ -2123,7 +2149,7 @@ install_versioned_decky_zip() {
     local plugin_root="${DECKY_PLUGIN_DIR:-$HOME/homebrew/plugins}" installed_version
 
     # Other editions keep their existing installation behavior.
-    if [ "${IS_STEAMOS:-0}" != 1 ]; then
+    if [ "${IS_STEAMOS:-0}" != 1 ] && [ "$directory" != CheatDeck ]; then
         install_decky_zip "$display_name" "$url" "$sha" "$directory" "${6:-1}"
         return $?
     fi
@@ -4218,7 +4244,7 @@ isolate_legacy_plugin_install_copies() {
         install_pid="${basename##*.}"
         if [ -d "/proc/$install_pid" ] || kill -0 "$install_pid" 2>/dev/null; then continue; fi
         case "$directory" in
-            'Decky LSFG-VK'|Decky-Framegen|CheatDeck|DeckyGCM|Mako|decky-steamgriddb|SDH-CssLoader|Friendeck-plugin|Fantastic) ;;
+            'Decky LSFG-VK'|Decky-Framegen|CheatDeck|DeckyGCM|Mako|SDH-CssLoader|Friendeck-plugin|Fantastic) ;;
             *) continue ;;
         esac
         # Never move the only copy of a plugin, an unrelated hidden directory,
@@ -4251,12 +4277,12 @@ isolate_legacy_plugin_install_copies() {
 deckygcm_is_current() {
     DECKYGCM_CHECK_ERROR=""
     DECKYGCM_CHECK_ERROR="$(python3 "$PROJECT_ROOT/scripts/deckygcm_package.py" \
-        "${1:-${DECKY_PLUGIN_DIR:-$HOME/homebrew/plugins}}/DeckyGCM" 2>&1)"
+        "${1:-${DECKY_PLUGIN_DIR:-$HOME/homebrew/plugins}}/DeckyGCM" "$DECKYGCM_VERSION" "$DECKYGCM_SHA256" 2>&1)"
 }
 
 verify_deckygcm_directory() {
     local details
-    if details="$(run_plugin_file_operation python3 "$PROJECT_ROOT/scripts/deckygcm_package.py" "$1" 2>&1)"; then
+    if details="$(run_plugin_file_operation python3 "$PROJECT_ROOT/scripts/deckygcm_package.py" "$1" "$DECKYGCM_VERSION" "$DECKYGCM_SHA256" "${plugin_source:-}" 2>&1)"; then
         return 0
     fi
     echo "DeckyGCM 文件检查失败：${details:-无法运行检查组件，请重新打开 Renkit 更新后再试。}"
@@ -4284,7 +4310,10 @@ install_cheatdeck_with_gcm() {
     isolate_legacy_plugin_install_copies || return 1
     pair_changed="${LEGACY_PLUGIN_COPIES_MOVED:-0}"
     echo "提示：强烈建议进入 游戏与插件，安装修改器所需运行工具。"
-    [ "${feature_release_versions_checked:-0}" = 1 ] || resolve_plugin_latest cheatdeck
+    if [ "${feature_release_versions_checked:-0}" != 1 ]; then
+        resolve_plugin_latest cheatdeck
+        resolve_plugin_latest deckygcm
+    fi
     if feature_plugin_is_current "$plugin_root" "CheatDeck" "$DECKY_CHEATDECK_VERSION" "CheatDeck"; then
         echo "[已安装] CheatDeck v$DECKY_CHEATDECK_VERSION 已存在且文件完整，无需重复安装。"
     else
@@ -4307,7 +4336,7 @@ install_cheatdeck_with_gcm() {
         PLUGIN_INSTALL_CHANGED="$pair_changed"
         return 0
     fi
-    if ! install_decky_zip "DeckyGCM" "$DECKYGCM_URL" "$DECKYGCM_SHA256" "DeckyGCM" 0 verify_deckygcm_directory; then
+    if ! install_decky_zip "DeckyGCM" "$DECKYGCM_URL" "$DECKYGCM_SHA256" "DeckyGCM" 0 verify_deckygcm_directory "$DECKYGCM_VERSION"; then
         PLUGIN_INSTALL_CHANGED="$pair_changed"
         echo "DeckyGCM 未安装完成，请重新选择 CheatDeck 与 DeckyGCM 补装。"
         return 1
@@ -4335,7 +4364,7 @@ install_configured_plugin() {
     require_existing_chimera_plugin_environment || return 1
     if [ "$IS_CHIMERAOS" -eq 1 ]; then
         case "$action" in
-            lsfg-mako|cheatdeck|deckrecall|savepulse|steamgriddb|cssloader|friendeck|freedeck|newfreedeck|tomoon|unifideck|simpledeckytdp) ;;
+            lsfg-mako|cheatdeck|deckrecall|savepulse|cssloader|friendeck|freedeck|newfreedeck|tomoon|unifideck|simpledeckytdp) ;;
             *)
                 echo "该插件不在 Renkit ChimeraOS版的安全安装清单中，已停止执行。"
                 return 1
@@ -4649,9 +4678,6 @@ install_configured_plugin() {
         switch-to-windows)
             install_switch_to_windows
             ;;
-        steamgriddb)
-            resolve_plugin_latest steamgriddb
-            ;;
         cssloader)
             resolve_plugin_latest cssloader
             ;;
@@ -4877,7 +4903,7 @@ print_feature_plugin_status() {
     fi
     if feature_plugin_is_present "$plugin_root" "CheatDeck" "CheatDeck"; then
         cheatdeck_version="$(decky_plugin_version "$plugin_root/CheatDeck" || true)"
-        if [ "$cheatdeck_version" = "$DECKY_CHEATDECK_VERSION" ]; then
+        if [ "$cheatdeck_version" = "$DECKY_CHEATDECK_VERSION" ] || plugin_version_is_newer "$cheatdeck_version" "$DECKY_CHEATDECK_VERSION"; then
             echo "✓ CheatDeck：已写入 Decky，官方版本 $cheatdeck_version"
         else
             echo "✗ CheatDeck：检测到版本 ${cheatdeck_version:-未知}，请更新到 $DECKY_CHEATDECK_VERSION"
@@ -4888,17 +4914,10 @@ print_feature_plugin_status() {
         missing=1
     fi
     if deckygcm_is_current "$plugin_root"; then
-        echo "✓ DeckyGCM：已安装 ${DECKYGCM_VERSION}，感谢b站ProSS及时行乐"
+        echo "✓ DeckyGCM：已安装 $(decky_plugin_version "$plugin_root/DeckyGCM" || true)，感谢b站ProSS及时行乐"
     else
         echo "✗ DeckyGCM：${DECKYGCM_CHECK_ERROR:-文件检查未通过，请选择 CheatDeck 与 DeckyGCM 补装}"
         log "DeckyGCM 状态检查失败：${DECKYGCM_CHECK_ERROR:-无检查输出}"
-        missing=1
-    fi
-    if feature_plugin_is_current "$plugin_root" "$STEAMGRIDDB_OFFICIAL_DIRECTORY" \
-        "$STEAMGRIDDB_OFFICIAL_VERSION" "SteamGridDB"; then
-        echo "✓ 游戏封面更换（SteamGridDB）：已安装 ${STEAMGRIDDB_OFFICIAL_VERSION}。"
-    else
-        echo "✗ 游戏封面更换（SteamGridDB）：缺失、版本不符或官方名称未恢复"
         missing=1
     fi
     plugin_version="$(decky_plugin_version "$plugin_root/$CSSLOADER_OFFICIAL_DIRECTORY" || true)"
@@ -5040,9 +5059,6 @@ install_feature_plugins_selected() {
         "CheatDeck" "$DECKY_CHEATDECK_VERSION" "CheatDeck"; then _all_installed=0; fi
     if ! deckygcm_loader_is_compatible >/dev/null || ! deckygcm_is_current; then _all_installed=0; fi
     if ! feature_plugin_is_current "${DECKY_PLUGIN_DIR:-$HOME/homebrew/plugins}" \
-        "$STEAMGRIDDB_OFFICIAL_DIRECTORY" "$STEAMGRIDDB_OFFICIAL_VERSION" \
-        "SteamGridDB"; then _all_installed=0; fi
-    if ! feature_plugin_is_current "${DECKY_PLUGIN_DIR:-$HOME/homebrew/plugins}" \
         "$CSSLOADER_OFFICIAL_DIRECTORY" "$CSSLOADER_OFFICIAL_VERSION" \
         "主题美化" || \
        [ "$(calculate_decky_sha256 \
@@ -5065,11 +5081,13 @@ install_feature_plugins_selected() {
         _all_installed=0
     fi
     # A fully installed combo still checks the dynamically tracked releases.
-    if [ "$_all_installed" = 1 ] && [ "$IS_STEAMOS" -eq 1 ]; then
-        resolve_plugin_latest lsfg-mako
+    if [ "$_all_installed" = 1 ]; then
+        [ "$IS_STEAMOS" -ne 1 ] || resolve_plugin_latest lsfg-mako
         resolve_plugin_latest cheatdeck
+        resolve_plugin_latest deckygcm
         feature_release_versions_checked=1
-        if ! mako_official_is_current "${DECKY_PLUGIN_DIR:-$HOME/homebrew/plugins}" ||
+        if { [ "$IS_STEAMOS" -eq 1 ] && ! mako_official_is_current "${DECKY_PLUGIN_DIR:-$HOME/homebrew/plugins}"; } ||
+           ! deckygcm_is_current ||
            ! feature_plugin_is_current "${DECKY_PLUGIN_DIR:-$HOME/homebrew/plugins}" \
                "CheatDeck" "$DECKY_CHEATDECK_VERSION" "CheatDeck"; then
             _all_installed=0
@@ -5081,9 +5099,9 @@ install_feature_plugins_selected() {
             reload_decky_plugins '已重新加载插件，避免重复副本造成报错。'
         fi
         if [ "$IS_STEAMOS" -eq 1 ]; then
-            echo "九款常用功能插件已全部安装且检查通过，无需重复安装。"
+            echo "八款常用功能插件已全部安装且检查通过，无需重复安装。"
         else
-            echo "七款常用功能插件已全部安装且检查通过，无需重复安装。"
+            echo "六款常用功能插件已全部安装且检查通过，无需重复安装。"
         fi
         write_flingtrainer_desktop_note || \
             echo "常用插件已存在，但未能在桌面生成风灵月影网址.txt。"
@@ -5098,11 +5116,11 @@ install_feature_plugins_selected() {
 
     if [ "$IS_STEAMOS" -eq 1 ]; then
         echo "本次小黄鸭版本：$(lsfg_variant_label "$lsfg_variant")"
-        echo "将依次直接安装：所选小黄鸭、FSR4、CheatDeck 与 DeckyGCM、游戏封面更换、主题美化、文件传输助手、Fantastic 风扇控制，最后处理 MAKO 小黄鸭。"
-        feature_plugins="lsfg fsr4 cheatdeck steamgriddb cssloader friendeck fantastic lsfg-mako"
+        echo "将依次直接安装：所选小黄鸭、FSR4、CheatDeck 与 DeckyGCM、主题美化、文件传输助手、Fantastic 风扇控制，最后处理 MAKO 小黄鸭。"
+        feature_plugins="lsfg fsr4 cheatdeck cssloader friendeck fantastic lsfg-mako"
     else
-        echo "将依次直接安装：小黄鸭、FSR4、CheatDeck 与 DeckyGCM、游戏封面更换、主题美化、文件传输助手。"
-        feature_plugins="lsfg fsr4 cheatdeck steamgriddb cssloader friendeck"
+        echo "将依次直接安装：小黄鸭、FSR4、CheatDeck 与 DeckyGCM、主题美化、文件传输助手。"
+        feature_plugins="lsfg fsr4 cheatdeck cssloader friendeck"
     fi
     for plugin in $feature_plugins; do
         echo ""
@@ -5149,10 +5167,6 @@ install_feature_plugins_selected() {
                     echo "可从「游戏与插件」单独重试 MAKO 小黄鸭。"
                 }
                 ;;
-            steamgriddb)
-                echo "========== 游戏封面更换（SteamGridDB） =========="
-                feature_install_step '游戏封面更换' install_configured_plugin steamgriddb 0 0 || failed=1
-                ;;
             cssloader)
                 echo "========== 主题美化（CSS Loader 中文版） =========="
                 feature_install_step '主题美化' install_configured_plugin cssloader 0 0 || failed=1
@@ -5185,9 +5199,9 @@ install_feature_plugins_selected() {
 
     if [ "$failed" -eq 0 ]; then
         if [ "$IS_STEAMOS" -eq 1 ]; then
-            echo "九款常用功能插件已全部安装完成，名称、版本和关键文件均已确认。"
+            echo "八款常用功能插件已全部安装完成，名称、版本和关键文件均已确认。"
         else
-            echo "七款常用功能插件已全部安装完成，名称、版本和关键文件均已确认。"
+            echo "六款常用功能插件已全部安装完成，名称、版本和关键文件均已确认。"
         fi
         print_cef_remote_debugging_tip
         log "常用功能插件整组安装完成"
@@ -5201,7 +5215,7 @@ install_feature_plugins_selected() {
 }
 
 install_all_plugin_packages() {
-    echo "将依次处理九款常用功能插件和精选插件，其中包括 MAKO、Fantastic、SimpleDeckyTDP 与 Unifideck。"
+    echo "将依次处理八款常用功能插件和精选插件，其中包括 MAKO、Fantastic、SimpleDeckyTDP 与 Unifideck。"
     echo "官方推荐插件仍由 Decky 内置安装器在 Steam 界面中确认。"
 
     install_feature_plugins || return 1
@@ -5248,7 +5262,7 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
     detect_platform
     if [ "$IS_CHIMERAOS" -eq 1 ]; then
         case "$requested_action" in
-            lsfg-mako|lsfg-v2|lsfg-zh|lsfg-zh-gitee|fsr4-zh|fsr4-zh-gitee|cheatdeck|steamgriddb|cssloader|friendeck|tomoon|deckrecall|savepulse|freedeck|newfreedeck|simpledeckytdp-zh|simpledeckytdp-zh-gitee|unifideck)
+            lsfg-mako|lsfg-v2|lsfg-zh|lsfg-zh-gitee|fsr4-zh|fsr4-zh-gitee|cheatdeck|cssloader|friendeck|tomoon|deckrecall|savepulse|freedeck|newfreedeck|simpledeckytdp-zh|simpledeckytdp-zh-gitee|unifideck)
                 require_existing_chimera_plugin_environment || exit 1
                 ;;
             feature-status) ;;
@@ -5278,7 +5292,6 @@ if [ "${BASH_SOURCE[0]}" = "$0" ]; then
         lsfg-import-select) select_and_import_lossless_backup ;;
         fsr4) install_fsr4_zh_from_gitee && refresh_feature_usage_guides ;;
         cheatdeck) show_plugin_download_speed_tip; install_configured_plugin cheatdeck ;;
-        steamgriddb) show_plugin_download_speed_tip; install_configured_plugin steamgriddb ;;
         cssloader) show_plugin_download_speed_tip; install_configured_plugin cssloader ;;
         deckhomethemes) show_plugin_download_speed_tip; install_configured_plugin deckhomethemes ;;
         friendeck) show_plugin_download_speed_tip; install_configured_plugin friendeck ;;

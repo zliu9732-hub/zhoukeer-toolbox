@@ -20,7 +20,7 @@ cd "$HOME" 2>/dev/null || cd / || exit 1
 
 # Decky 官方商店插件：保留英文官方名，后面附小白可理解的中文作用。
 DECKY_OFFICIAL_PLUGIN_NAMES=(
-    "CSS Loader" "vibrantDeck" "Animation Changer" "Audio Loader" "SteamGridDB"
+    "CSS Loader" "vibrantDeck" "Animation Changer" "Audio Loader"
     "PowerTools" "Storage Cleaner" "AutoFlatpaks" "Bluetooth"
     "Deck Settings" "HLTB for Deck" "PlayCount" "TabMaster"
     "Wine Cellar" "Pause Games" "Controller Tools" "Volume Mixer" "Battery Tracker"
@@ -28,7 +28,7 @@ DECKY_OFFICIAL_PLUGIN_NAMES=(
     "Freedeck"
 )
 DECKY_OFFICIAL_PLUGIN_DESCRIPTIONS=(
-    "自定义界面样式" "调整界面配色" "更换开机动画" "更换系统音效" "自动补游戏封面"
+    "自定义界面样式" "调整界面配色" "更换开机动画" "更换系统音效"
     "性能与功耗控制" "清理游戏缓存" "自动更新应用" "管理蓝牙设备"
     "更多掌机设置" "显示通关时长" "记录游玩次数" "整理游戏库标签"
     "管理 Windows 游戏运行工具" "后台自动暂停游戏" "手柄辅助工具" "分应用调节音量" "查看电池状态"
@@ -292,9 +292,9 @@ game_environment_gui_menu() {
 
     while true; do
         choice="$(gui_dialog --menu "游戏与插件｜插件商城" \
-            features "常用插件组合｜两版小黄鸭、FSR4、Fantastic等九款插件" \
+            features "常用插件组合｜两版小黄鸭、FSR4、Fantastic等八款插件" \
             cheatdeck "CheatDeck 与 DeckyGCM｜搜索、下载修改器并随游戏启动" \
-            all "常用插件加精选插件｜优先安装九款常用插件，已装则跳过；再补精选" \
+            all "常用插件加精选插件｜优先安装八款常用插件，已装则跳过；再补精选" \
             feature-singles "其余常用插件｜封面、主题、Fantastic等插件单独安装" \
             lsfg "小黄鸭｜让游戏画面更流畅｜汉化：RenAmamiya" \
             fsr4 "FSR4｜改善支持游戏的画面｜请先阅读使用说明" \
@@ -323,7 +323,7 @@ game_environment_gui_menu() {
                     bash "$PROJECT_ROOT/modules/plugin_store.sh" cheatdeck
                 ;;
             features)
-                gui_confirm "请先在游戏模式：Steam 键 → 设置 → 启用开发者模式；设置左侧出现“开发者”后 → 开发者 → 杂项，开启“CEF 远程调试”，完成后重新进入桌面模式。未安装插件商城时会先安装插件商城，再继续安装九款常用插件（含 MAKO）。Fantastic 会覆盖默认风扇曲线；会使用管理员权限。是否继续？" && \
+                gui_confirm "请先在游戏模式：Steam 键 → 设置 → 启用开发者模式；设置左侧出现“开发者”后 → 开发者 → 杂项，开启“CEF 远程调试”，完成后重新进入桌面模式。未安装插件商城时会先安装插件商城，再继续安装八款常用插件（含 MAKO）。Fantastic 会覆盖默认风扇曲线；会使用管理员权限。是否继续？" && \
                     run_gui_action "安装常用插件组合" env ZHOUKEER_AUTO_CONFIRM=1 \
                     bash "$PROJECT_ROOT/modules/plugin_store.sh" features
                 ;;
@@ -337,7 +337,6 @@ game_environment_gui_menu() {
                 while true; do
                     if [ "$feature_page" -eq 1 ]; then
                         feature_choice="$(gui_dialog --menu "其余常用插件（1/2）" \
-                            steamgriddb "游戏封面更换｜更换 Steam 游戏封面" \
                             cssloader "主题美化｜更换游戏模式的界面主题和样式" \
                             friendeck "文件传输助手｜在掌机和其他设备之间传文件" \
                             next "下一页｜功耗、风扇与屏幕色彩" \
@@ -354,7 +353,6 @@ game_environment_gui_menu() {
                     next) feature_page=2; continue ;;
                     previous) feature_page=1; continue ;;
                     back) break ;;
-                    steamgriddb) run_gui_action "安装游戏封面更换" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" steamgriddb ;;
                     cssloader) run_gui_action "安装主题美化" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" cssloader ;;
                     friendeck) run_gui_action "安装文件传输助手" env ZHOUKEER_AUTO_CONFIRM=1 bash "$PROJECT_ROOT/modules/plugin_store.sh" friendeck ;;
                     screen-colors)
